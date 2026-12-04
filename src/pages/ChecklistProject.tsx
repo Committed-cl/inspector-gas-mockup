@@ -45,7 +45,7 @@ export default function ChecklistProject() {
   const [, rerender] = useState(0)
   const expandedOverride = sectionOverridesByVisit.get(visitId) ?? {}
   const setSectionExpanded = (section: string, value: boolean) => {
-    sectionOverridesByVisit.set(visitId, { ...expandedOverride, [section]: value })
+    sectionOverridesByVisit.set(visitId, { ...sectionOverridesByVisit.get(visitId), [section]: value })
     rerender((n) => n + 1)
   }
   const [chatOpen, setChatOpen] = useState(false)
