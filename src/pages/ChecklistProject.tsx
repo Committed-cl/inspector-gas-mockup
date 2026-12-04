@@ -16,6 +16,14 @@ import { downloadVisitReportPdf, visitReportToPdfBase64 } from '../utils/reportP
 import { SyncSlot } from '../components/SyncStatus'
 import Icon from '../components/Icon'
 
+// Section expand/collapse overrides, kept per visit for the lifetime of the page session so they
+// survive navigating into/out of an item. A new visit has no entry, so it starts with the defaults.
+const sectionOverridesByVisit = new Map<string, Record<string, boolean>>()
+
+export function resetSectionOverrides() {
+  sectionOverridesByVisit.clear()
+}
+
 const statusSortOrder: Record<ChecklistStatus, number> = { pending: 0, warn: 1, ok: 2, na: 2 }
 
 const visitStatusLabel = { en_curso: 'En curso', aprobada: 'Aprobada', rechazada: 'Rechazada' } as const
@@ -34,7 +42,12 @@ export default function ChecklistProject() {
     useProjectChecklist(projectId, visitId)
   const { visits, loading: visitsLoading, closeVisit, reopenVisit, sendReport } = useProjectVisits(projectId)
   const visit = visits.find((v) => v.id === visitId)
-  const [expandedOverride, setExpandedOverride] = useState<Record<string, boolean>>({})
+  const [, rerender] = useState(0)
+  const expandedOverride = sectionOverridesByVisit.get(visitId) ?? {}
+  const setSectionExpanded = (section: string, value: boolean) => {
+    sectionOverridesByVisit.set(visitId, { ...sectionOverridesByVisit.get(visitId), [section]: value })
+    rerender((n) => n + 1)
+  }
   const [chatOpen, setChatOpen] = useState(false)
   const [compact, setCompact] = useState(false)
   const { sync } = useChecklist()
@@ -295,7 +308,7 @@ export default function ChecklistProject() {
                 <section key={section}>
                   <button
                     type="button"
-                    onClick={() => setExpandedOverride((prev) => ({ ...prev, [section]: !expanded }))}
+                    onClick={() => setSectionExpanded(section, !expanded)}
                     className="w-full flex items-center justify-between gap-2 mb-1 md:mb-3 min-h-[44px] md:min-h-0 group rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     aria-expanded={expanded}
                   >
