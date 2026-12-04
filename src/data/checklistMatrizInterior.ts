@@ -269,8 +269,12 @@ export const checklistDef: ChecklistItemDef[] = [
   {
     id: 'llave-corte-general',
     section: 'Matriz a la Vista',
-    title: 'Llave de Corte General h:1,8 m',
-    appValidates: ['Cumple o no cumple.', 'Admite "No aplica" cuando el proyecto no la requiere o está en el módulo.'],
+    title: 'Llave de Corte General h:1,8 m y acceso Grado 1',
+    appValidates: [
+      'Cumple o no cumple, validando la altura de 1,80 m y el nivel de acceso Grado 1.',
+      'Grado 1: ante una emergencia, cualquier persona puede acceder a la llave y dar corte rápido.',
+      'Admite "No aplica" cuando el proyecto no la requiere o está en el módulo.',
+    ],
     regulatoryCriteria: 'DS N°66/2007, Art. 52.4 — válvula de corte con accesibilidad Grado 1 (Art. 10.2.1).',
     requiredEvidence: [{ label: 'Declaración de cumplimiento', type: 'declaration' }],
     keywords: ['llave de corte', 'corte general'],
